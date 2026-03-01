@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFix - Car Mechanic Workshop</title>
+    <style>
+        /* ==================== CSS STYLES ==================== */
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #e94560;
+            --accent: #0f3460;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 2rem;
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            color: var(--white);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            border-radius: 25px;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #d63350;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: #333;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: var(--accent);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        /* Bill Table */
+        .bill-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .bill-desc {
+            flex: 3;
+        }
+
+        .bill-amount {
+            flex: 1;
+        }
+
+        .bill-delete {
+            flex: 0 0 40px;
+            height: 40px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .bill-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: right;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Print Styles */
+        @media print {
+
+            header,
+            nav,
+            .btn,
+            .no-print {
+                display: none !important;
+            }
+
+            .card {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            body {
+                background: white;
+            }
+
+            .main-container {
+                max-width: 100%;
+                margin: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav {
+                top: 110px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .bill-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .bill-delete {
+                width: 100%;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Home Page Grid */
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .action-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .action-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .action-desc {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--white);
+            color: var(--primary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-left: 5px solid var(--success);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🔧</span>
+                <h1>Pro<span>Fix</span></h1>
+            </div>
+            <div>Car Mechanic Management System</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+            <button class="nav-btn" onclick="showPage('new-car')">🚗 New Car Entry</button>
+            <button class="nav-btn" onclick="showPage('car-list')">📋 Car Records</button>
+            <button class="nav-btn" onclick="showPage('service')">🧾 Service & Bill</button>
+            <button class="nav-btn" onclick="showPage('history')">📊 History</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <div id="home" class="page-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div>Total Cars</div>
+                    <div class="stat-number" id="stat-total">0</div>
+                </div>
+                <div class="stat-card">
+                    <div>Today's Services</div>
+                    <div class="stat-number" id="stat-today">0</div>
+                </div>
+                <div class="stat-card">
+                    <div>Total Revenue</div>
+                    <div class="stat-number">₹<span id="stat-revenue">0</span></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Quick Actions</h2>
+                </div>
+                <div class="home-grid">
+                    <div class="action-card" onclick="showPage('new-car')">
+                        <div class="action-icon">🚗</div>
+                        <div class="action-title">New Car Entry</div>
+                        <div class="action-desc">Register a new customer car</div>
+                    </div>
+                    <div class="action-card" onclick="showPage('service')">
+                        <div class="action-icon">🔍</div>
+                        <div class="action-title">Service & Billing</div>
+                        <div class="action-desc">Find car and generate bill</div>
+                    </div>
+                    <div class="action-card" onclick="showPage('car-list')">
+                        <div class="action-icon">📋</div>
+                        <div class="action-title">View All Cars</div>
+                        <div class="action-desc">Browse car records</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== NEW CAR ENTRY PAGE ==================== -->
+        <div id="new-car" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">🚗 Register New Vehicle</h2>
+                </div>
+                <form id="newCarForm" onsubmit="saveNewCar(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Number Plate *</label>
+                            <input type="text" id="n-plate" placeholder="e.g., ABC-1234" required
+                                style="text-transform: uppercase;">
+                        </div>
+                        <div class="form-group">
+                            <label>Car Brand/Name *</label>
+                            <input type="text" id="n-name" placeholder="e.g., Toyota, Honda, BMW" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Model *</label>
+                            <input type="text" id="n-model" placeholder="e.g., Corolla, Civic, X5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Owner Name *</label>
+                            <input type="text" id="n-owner" placeholder="e.g., John Smith" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="n-phone" placeholder="e.g., +1 234 567 8900">
+                        </div>
+                        <div class="form-group">
+                            <label>Entry Date</label>
+                            <input type="date" id="n-date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Initial Problem/Notes</label>
+                        <textarea id="n-notes" rows="3" placeholder="Describe any initial issues..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 Save Car Record</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== CAR LIST PAGE ==================== -->
+        <div id="car-list" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📋 All Car Records</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-cars" placeholder="Search by plate or owner..."
+                            onkeyup="filterCars()">
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="cars-table">
+                        <thead>
+                            <tr>
+                                <th>Plate</th>
+                                <th>Car Details</th>
+                                <th>Owner</th>
+                                <th>Phone</th>
+                                <th>Entry Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cars-tbody">
+                            <!-- Car rows will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SERVICE & BILL PAGE ==================== -->
+        <div id="service" class="page-section">
+            <div class="card no-print">
+                <div class="card-header">
+                    <h2 class="card-title">🔍 Create Service Bill</h2>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="search-bill-plate" placeholder="Enter Car Plate Number..."
+                        onkeyup="if(event.key === 'Enter') searchCarForBill()">
+                    <button class="btn btn-primary" onclick="searchCarForBill()">Search</button>
+                </div>
+            </div>
+
+            <div id="bill-section" style="display: none;">
+                <div class="card" id="printable-bill">
+                    <div class="card-header">
+                        <h2 class="card-title">🧾 Invoice / Bill</h2>
+                        <button class="btn btn-outline no-print" onclick="window.print()">🖨️ Print Bill</button>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 2rem;">
+                        <div>
+                            <h3>Customer Details</h3>
+                            <p><strong>Name:</strong> <span id="bill-owner-name"></span></p>
+                            <p><strong>Phone:</strong> <span id="bill-owner-phone"></span></p>
+                        </div>
+                        <div style="text-align: right;">
+                            <h3>Vehicle Details</h3>
+                            <p><strong>Plate:</strong> <span id="bill-car-plate"></span></p>
+                            <p><strong>Car:</strong> <span id="bill-car-name"></span> (<span
+                                    id="bill-car-model"></span>)</p>
+                            <p><strong>Date:</strong> <span id="bill-date"></span></p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;" class="no-print">
+                        <form id="addServiceItemForm" onsubmit="addBillItem(event)" style="display: flex; gap: 10px;">
+                            <input type="text" id="item-desc" placeholder="Service / Part Description" required
+                                style="flex: 3;">
+                            <input type="number" id="item-amount" placeholder="Amount (₹)" required style="flex: 1;"
+                                min="0" step="0.01">
+                            <button type="submit" class="btn btn-success">➕ Add</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Plate Number</th>
+                                    <th>Car Name</th>
+                                    <th>Description</th>
+                                    <th style="text-align: right; width: 150px;">Amount (₹)</th>
+                                    <th class="no-print" style="width: 60px;"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="bill-items-tbody">
+                                <!-- Bill items go here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="bill-total">
+                        Total Amount: ₹<span id="bill-total-amount">0.00</span>
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: right;" class="no-print">
+                        <button class="btn btn-primary" onclick="completeService()">✅ Mark as Completed & Save
+                            History</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== HISTORY PAGE ==================== -->
+        <div id="history" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Service History</h2>
+                    <button class="btn btn-danger" onclick="clearHistory()">🗑️ Clear History</button>
+                </div>
+                <div class="table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Plate</th>
+                                <th>Car</th>
+                                <th>Owner</th>
+                                <th>Total Bill (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                            <!-- History will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Edit Car Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Car Info</h2>
+                <button class="close-btn" onclick="closeModal('editModal')">&times;</button>
+            </div>
+            <form id="editCarForm" onsubmit="updateCar(event)">
+                <input type="hidden" id="e-original-plate">
+                <div class="form-group">
+                    <label>Number Plate</label>
+                    <input type="text" id="e-plate" required style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label>Owner Name</label>
+                    <input type="text" id="e-owner" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="e-phone">
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="e-notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Update Information</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== JAVASCRIPT LOGIC ====================
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icon = type === 'success' ? '✅' : '❌';
+            toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // State Management
+        let cars = [];
+        let history = [];
+        let currentBillPlate = null;
+        let currentBillItems = [];
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('n-date').valueAsDate = new Date();
+            await fetchAllData();
+        });
+
+        async function fetchAllData() {
+            try {
+                const carsRes = await fetch('http://localhost/car/api.php?action=get_cars');
+                const carsData = await carsRes.json();
+                if (carsData.status === 'success') cars = carsData.data;
+
+                const histRes = await fetch('http://localhost/car/api.php?action=get_history');
+                const histData = await histRes.json();
+                if (histData.status === 'success') history = histData.data;
+
+                updateDashboardStats();
+                renderCarsTable();
+                renderHistoryTable();
+            } catch (err) {
+                console.error("Error fetching data:", err);
+            }
+        }
+
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+
+            if (pageId === 'home') updateDashboardStats();
+        }
+
+        // --- Core Functions ---
+
+        async function saveNewCar(e) {
+            e.preventDefault();
+
+            const plate = document.getElementById('n-plate').value.trim().toUpperCase();
+
+            if (cars.some(c => c.plate === plate)) {
+                alert('A car with this number plate already exists in active records!');
+                return;
+            }
+
+            const newCar = {
+                plate: plate,
+                name: document.getElementById('n-name').value.trim(),
+                model: document.getElementById('n-model').value.trim(),
+                owner: document.getElementById('n-owner').value.trim(),
+                phone: document.getElementById('n-phone').value.trim(),
+                date: document.getElementById('n-date').value,
+                notes: document.getElementById('n-notes').value.trim()
+            };
+
+            try {
+                const response = await fetch('http://localhost/car/api.php?action=add_car', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newCar)
+                });
+                const data = await response.json();
+                if (data.status === 'success') {
+                    cars.unshift(newCar);
+                    document.getElementById('newCarForm').reset();
+                    document.getElementById('n-date').valueAsDate = new Date();
+
+                    showToast('Car registered successfully!');
+                    renderCarsTable();
+                    updateDashboardStats();
+                    document.querySelector("[onclick=\"showPage('car-list')\"]").click();
+                } else {
+                    alert('Error adding car: ' + data.message);
+                }
+            } catch (err) {
+                console.error("Error saving car:", err);
+                alert("Database connection failed: " + err.message);
+            }
+        }
+
+        function renderCarsTable(filter = '') {
+            const tbody = document.getElementById('cars-tbody');
+            tbody.innerHTML = '';
+
+            const filteredCars = cars.filter(c =>
+                c.plate.toLowerCase().includes(filter.toLowerCase()) ||
+                c.owner.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            filteredCars.forEach(car => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${car.plate}</strong></td>
+                    <td>${car.name} (${car.model})</td>
+                    <td>${car.owner}</td>
+                    <td>${car.phone}</td>
+                    <td>${car.date}</td>
+                    <td>
+                        <button class="btn btn-success" style="padding: 5px 10px; font-size: 0.8rem;" onclick="gotoBill('${car.plate}')">Bill</button>
+                        <button class="btn btn-warning" style="padding: 5px 10px; font-size: 0.8rem;" onclick="openEditModal('${car.plate}')">Edit</button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;" onclick="deleteCar('${car.plate}')">Del</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterCars() {
+            const filter = document.getElementById('search-cars').value;
+            renderCarsTable(filter);
+        }
+
+        async function deleteCar(plate) {
+            if (confirm('Are you sure you want to delete this car record?')) {
+                try {
+                    const response = await fetch('http://localhost/car/api.php?action=delete_car', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ plate })
+                    });
+                    const data = await response.json();
+                    if (data.status === 'success') {
+                        cars = cars.filter(c => c.plate !== plate);
+                        renderCarsTable();
+                        updateDashboardStats();
+                        showToast('Car deleted successfully!');
+                    } else {
+                        alert('Error deleting car: ' + data.message);
+                    }
+                } catch (err) {
+                    console.error("Error deleting car:", err);
+                    alert("Database connection failed: " + err.message);
+                }
+            }
+        }
+
+        function gotoBill(plate) {
+            // Navigate to the Service & Bill tab
+            showPage('service');
+            // Auto-fill the search box with the car plate
+            document.getElementById('search-bill-plate').value = plate;
+            // Trigger the search to load the car details into the bill
+            searchCarForBill();
+        }
+
+        // --- Edit Modal Functions ---
+        function openEditModal(plate) {
+            const car = cars.find(c => c.plate === plate);
+            if (car) {
+                document.getElementById('e-original-plate').value = car.plate;
+                document.getElementById('e-plate').value = car.plate;
+                document.getElementById('e-owner').value = car.owner;
+                document.getElementById('e-phone').value = car.phone;
+                document.getElementById('e-notes').value = car.notes;
+                document.getElementById('editModal').classList.add('active');
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        async function updateCar(e) {
+            e.preventDefault();
+            const plate = document.getElementById('e-plate').value.trim().toUpperCase();
+            const originalPlate = document.getElementById('e-original-plate').value;
+            const owner = document.getElementById('e-owner').value.trim();
+            const phone = document.getElementById('e-phone').value.trim();
+            const notes = document.getElementById('e-notes').value.trim();
+
+            if (plate !== originalPlate && cars.some(c => c.plate === plate)) {
+                alert('A car with this new number plate already exists!');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost/car/api.php?action=update_car', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ plate, original_plate: originalPlate, owner, phone, notes })
+                });
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const carIndex = cars.findIndex(c => c.plate === originalPlate);
+                    if (carIndex > -1) {
+                        cars[carIndex].plate = plate;
+                        cars[carIndex].owner = owner;
+                        cars[carIndex].phone = phone;
+                        cars[carIndex].notes = notes;
+                    }
+
+                    renderCarsTable();
+                    closeModal('editModal');
+                    showToast('Car information updated!');
+                } else {
+                    alert('Error updating car: ' + data.message);
+                }
+            } catch (err) {
+                console.error("Error updating car:", err);
+                alert("Database connection failed: " + err.message);
+            }
+        }
+
+        // --- Billing Functions ---
+        function searchCarForBill() {
+            const plate = document.getElementById('search-bill-plate').value.trim().toUpperCase();
+            const car = cars.find(c => c.plate === plate);
+
+            if (car) {
+                currentBillPlate = car.plate;
+                currentBillItems = [];
+
+                document.getElementById('bill-owner-name').innerText = car.owner;
+                document.getElementById('bill-owner-phone').innerText = car.phone || 'N/A';
+                document.getElementById('bill-car-plate').innerText = car.plate;
+                document.getElementById('bill-car-name').innerText = car.name;
+                document.getElementById('bill-car-model').innerText = car.model;
+                document.getElementById('bill-date').innerText = new Date().toLocaleDateString();
+
+                document.getElementById('bill-section').style.display = 'block';
+                renderBillItems();
+            } else {
+                alert('Car not found in active records!');
+                document.getElementById('bill-section').style.display = 'none';
+            }
+        }
+
+        function addBillItem(e) {
+            e.preventDefault();
+            const desc = document.getElementById('item-desc').value.trim();
+            const amount = parseFloat(document.getElementById('item-amount').value);
+
+            currentBillItems.push({ desc, amount });
+
+            document.getElementById('addServiceItemForm').reset();
+            renderBillItems();
+        }
+
+        function deleteBillItem(index) {
+            currentBillItems.splice(index, 1);
+            renderBillItems();
+        }
+
+        function renderBillItems() {
+            const tbody = document.getElementById('bill-items-tbody');
+            tbody.innerHTML = '';
+            let total = 0;
+
+            const ownerName = document.getElementById('bill-owner-name').innerText;
+            const carPlate = document.getElementById('bill-car-plate').innerText;
+            const carFullName = `${document.getElementById('bill-car-name').innerText} (${document.getElementById('bill-car-model').innerText})`;
+
+            currentBillItems.forEach((item, index) => {
+                total += item.amount;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${ownerName}</td>
+                    <td>${carPlate}</td>
+                    <td>${carFullName}</td>
+                    <td>${item.desc}</td>
+                    <td style="text-align: right;">₹${item.amount.toFixed(2)}</td>
+                    <td class="no-print" style="text-align: right;">
+                        <button class="btn btn-danger" style="padding: 2px 8px;" onclick="deleteBillItem(${index})">X</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('bill-total-amount').innerText = total.toFixed(2);
+        }
+
+        async function completeService() {
+            if (currentBillItems.length === 0) {
+                if (!confirm('Bill amount is ₹0. Are you sure you want to complete this service?')) return;
+            }
+
+            const car = cars.find(c => c.plate === currentBillPlate);
+            const total = currentBillItems.reduce((sum, item) => sum + item.amount, 0);
+
+            try {
+                // Save to PHP backend
+                const response = await fetch('http://localhost/car/api.php?action=save_bill', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        plate: car.plate,
+                        carName: `${car.name} (${car.model})`,
+                        owner: car.owner,
+                        total: total,
+                        items: currentBillItems
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    showToast('Service completed! Bill saved securely to database.');
+
+                    // Re-fetch all data to ensure we are perfectly synced with DB
+                    await fetchAllData();
+
+                    // Reset UI
+                    document.getElementById('bill-section').style.display = 'none';
+                    document.getElementById('search-bill-plate').value = '';
+                    currentBillPlate = null;
+                    currentBillItems = [];
+
+                    document.querySelector("[onclick=\"showPage('history')\"]").click();
+                } else {
+                    alert('Error saving bill: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Database connection failed: ' + error.message);
+            }
+        }
+
+        // --- History Functions ---
+        function renderHistoryTable() {
+            const tbody = document.getElementById('history-tbody');
+            tbody.innerHTML = '';
+
+            history.forEach(record => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${record.date}</td>
+                    <td><strong>${record.plate}</strong></td>
+                    <td>${record.carName}</td>
+                    <td>${record.owner}</td>
+                    <td><strong>₹${record.total.toFixed(2)}</strong></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function clearHistory() {
+            if (confirm('WARNING: Are you sure you want to delete all service history? This cannot be undone!')) {
+                try {
+                    const response = await fetch('http://localhost/car/api.php?action=clear_history', {
+                        method: 'POST'
+                    });
+                    const data = await response.json();
+                    if (data.status === 'success') {
+                        history = [];
+                        renderHistoryTable();
+                        updateDashboardStats();
+                        showToast('History cleared successfully!');
+                    }
+                } catch (err) {
+                    console.error("Error clearing history:", err);
+                    alert("Database connection failed: " + err.message);
+                }
+            }
+        }
+
+        // --- Utils & Dashboard ---
+
+
+        function updateDashboardStats() {
+            document.getElementById('stat-total').innerText = cars.length;
+
+            const todayStr = new Date().toLocaleDateString();
+            const todaysServices = history.filter(h => h.date === todayStr);
+
+            document.getElementById('stat-today').innerText = todaysServices.length;
+
+            const totalRev = todaysServices.reduce((sum, h) => sum + h.total, 0);
+            document.getElementById('stat-revenue').innerText = totalRev.toFixed(2);
+        }
+
+    </script>
+</body>
+
+</html>
